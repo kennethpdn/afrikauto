@@ -43,7 +43,7 @@ export default function VehicleFormModal({ initialData, onClose, onSave }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-6">
-          <h2 className="font-heading text-xl font-black text-afrik-black uppercase">
+          <h2 className="font-display text-xl font-black text-afrik-black uppercase">
             {initialData ? `Modifier ${initialData.refCode}` : 'Ajouter un véhicule'}
           </h2>
           <button

@@ -108,7 +108,7 @@ export default function HomePage() {
               Leader des ventes automobiles au Bénin
             </div>
 
-            <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-black italic uppercase tracking-tight leading-[1.08] mb-4">
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-black italic uppercase tracking-tight leading-[1.08] mb-4">
               Votre prochaine voiture au <span className="text-afrik-green">Bénin</span>,
               garantie &amp; dédouanée.
             </h1>
@@ -167,7 +167,7 @@ export default function HomePage() {
       <section id="catalogue" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <h2 className="font-heading text-2xl sm:text-3xl font-black italic uppercase tracking-tight text-afrik-black">
+            <h2 className="font-display text-2xl sm:text-3xl font-black italic uppercase tracking-tight text-afrik-black">
               Notre <span className="text-afrik-green">Catalogue</span>
             </h2>
             <p className="text-afrik-muted text-sm sm:text-base mt-1 tabular-nums">
@@ -231,7 +231,7 @@ export default function HomePage() {
               <div className="w-12 h-12 rounded-xl bg-afrik-green/15 flex items-center justify-center mb-4">
                 <ShieldCheck className="w-6 h-6 text-afrik-green" />
               </div>
-              <h3 className="font-heading text-lg font-bold text-afrik-black mb-2">
+              <h3 className="font-display text-lg font-bold text-afrik-black mb-2">
                 Dédouanement Garanti
               </h3>
               <p className="text-sm text-afrik-muted leading-relaxed">
@@ -243,7 +243,7 @@ export default function HomePage() {
               <div className="w-12 h-12 rounded-xl bg-afrik-green/15 flex items-center justify-center mb-4">
                 <CheckCircle2 className="w-6 h-6 text-afrik-green" />
               </div>
-              <h3 className="font-heading text-lg font-bold text-afrik-black mb-2">
+              <h3 className="font-display text-lg font-bold text-afrik-black mb-2">
                 Contrôle Mécanique
               </h3>
               <p className="text-sm text-afrik-muted leading-relaxed">
@@ -255,7 +255,7 @@ export default function HomePage() {
               <div className="w-12 h-12 rounded-xl bg-afrik-green/15 flex items-center justify-center mb-4">
                 <MessageCircle className="w-6 h-6 text-afrik-green" />
               </div>
-              <h3 className="font-heading text-lg font-bold text-afrik-black mb-2">
+              <h3 className="font-display text-lg font-bold text-afrik-black mb-2">
                 Achat Rapide WhatsApp
               </h3>
               <p className="text-sm text-afrik-muted leading-relaxed">

@@ -15,6 +15,7 @@ import { useStore } from '../context/StoreContext';
 import { VEHICLE_STATUSES } from '../config/theme';
 import { formatFCFA, getStatusBadgeStyle } from '../utils/format';
 import VehicleFormModal from '../components/VehicleFormModal';
+import VehicleImage from '../components/VehicleImage';
 
 export default function AdminPage() {
   const {
@@ -61,7 +62,7 @@ export default function AdminPage() {
           <div className="w-14 h-14 rounded-2xl bg-afrik-black text-afrik-green flex items-center justify-center mx-auto mb-5">
             <Lock className="w-7 h-7" />
           </div>
-          <h1 className="font-heading text-2xl font-black text-center text-afrik-black uppercase">
+          <h1 className="font-display text-2xl font-black text-center text-afrik-black uppercase">
             Accès Administration
           </h1>
           <p className="text-sm text-afrik-muted text-center mt-2 mb-6">
@@ -110,7 +111,7 @@ export default function AdminPage() {
               <Settings className="w-3.5 h-3.5" />
               <span>Espace de gestion AFRIK AUTO</span>
             </div>
-            <h1 className="font-heading text-2xl sm:text-3xl font-black italic uppercase tracking-tight text-afrik-black">
+            <h1 className="font-display text-2xl sm:text-3xl font-black italic uppercase tracking-tight text-afrik-black">
               Tableau de <span className="text-afrik-green">Bord</span>
             </h1>
           </div>
@@ -224,20 +225,24 @@ export default function AdminPage() {
                   <tr key={v.id} className="hover:bg-afrik-surface/60 transition">
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-3">
-                        <img
-                          src={v.image}
-                          alt={v.title}
-                          className="w-16 h-11 rounded-lg object-cover border border-afrik-border shrink-0"
-                        />
+                        <div className="w-16 h-11 rounded-lg overflow-hidden border border-afrik-border shrink-0 bg-afrik-surface">
+                          <VehicleImage
+                            src={v.image}
+                            alt={v.title}
+                            compact
+                            iconSize="w-5 h-5"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
                         <div>
                           <div className="font-bold text-afrik-black">{v.title}</div>
-                          <div className="text-xs text-afrik-muted">
+                          <div className="text-xs text-afrik-muted tabular-nums">
                             {v.refCode} • {v.year} • {v.transmission}
                           </div>
                         </div>
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 font-bold text-afrik-black tabular-nums whitespace-nowrap">
+                    <td className="py-3.5 px-4 font-display font-bold text-afrik-black tabular-nums whitespace-nowrap">
                       {formatFCFA(v.price)}
                     </td>
                     <td className="py-3.5 px-4">

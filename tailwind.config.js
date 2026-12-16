@@ -15,8 +15,8 @@ export default {
         'afrik-accent': '#B91C1C'
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        heading: ['Montserrat', 'system-ui', 'sans-serif']
+        display: ['Montserrat', 'sans-serif'],
+        sans: ['Manrope', 'sans-serif']
       }
     }
   },

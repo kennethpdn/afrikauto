@@ -65,7 +65,7 @@ export const INITIAL_VEHICLES = [
     power: '10 CV',
     whatsappClicks: 15,
     image:
-      'https://images.unsplash.com/photo-1633695043934-a35197e260f5?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=80',
     description:
       'SUV moderne et confortable avec démarrage sans clé, radars de recul, jantes alliage 18 pouces et système audio premium. Dossier douanier complet et vérifiable.'
   },

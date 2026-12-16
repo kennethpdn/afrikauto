@@ -39,7 +39,7 @@ export default function AfrikAutoLogo({ lightText = false, size = 'md' }) {
         </svg>
       </div>
       <div
-        className={`font-heading font-black italic tracking-tight uppercase ${textSize} leading-none`}
+        className={`font-display font-black italic tracking-tight uppercase ${textSize} leading-none`}
       >
         <span className={lightText ? 'text-white' : 'text-afrik-black'}>AFRIK </span>
         <span className="text-afrik-green">AUTO</span>

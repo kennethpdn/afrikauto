@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { X, MapPin, MessageCircle, ExternalLink } from 'lucide-react';
 import { formatFCFA, getStatusBadgeStyle } from '../utils/format';
+import VehicleImage from './VehicleImage';
 
 export default function VehicleModal({ vehicle, onClose, onWhatsApp }) {
   useEffect(() => {
@@ -23,10 +24,11 @@ export default function VehicleModal({ vehicle, onClose, onWhatsApp }) {
         className="bg-white w-full sm:max-w-3xl h-full sm:h-auto sm:max-h-[90vh] sm:rounded-3xl overflow-y-auto shadow-2xl flex flex-col relative"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="relative aspect-[16/10] bg-afrik-black shrink-0">
-          <img
+        <div className="relative aspect-[16/10] bg-afrik-surface shrink-0">
+          <VehicleImage
             src={vehicle.image}
             alt={vehicle.title}
+            loading="eager"
             className="w-full h-full object-cover"
           />
           <button
@@ -52,7 +54,7 @@ export default function VehicleModal({ vehicle, onClose, onWhatsApp }) {
               <span className="text-xs font-bold text-afrik-green uppercase tracking-wider">
                 Réf. {vehicle.refCode} • {vehicle.customsStatus}
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-black text-afrik-black mt-1">
+              <h2 className="font-display text-2xl sm:text-3xl font-black text-afrik-black mt-1">
                 {vehicle.title}
               </h2>
               <p className="text-sm text-afrik-muted flex items-center gap-1.5 mt-1">
@@ -60,7 +62,7 @@ export default function VehicleModal({ vehicle, onClose, onWhatsApp }) {
                 <span>{vehicle.location}</span>
               </p>
             </div>
-            <div className="text-2xl sm:text-3xl font-black text-afrik-black tabular-nums">
+            <div className="font-display text-2xl sm:text-3xl font-black text-afrik-black tabular-nums">
               {formatFCFA(vehicle.price)}
             </div>
           </div>

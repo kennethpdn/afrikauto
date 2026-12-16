@@ -15,8 +15,8 @@ export const THEME = {
     accent: '#B91C1C'
   },
   fonts: {
-    heading: "'Montserrat', system-ui, sans-serif",
-    body: "'Inter', system-ui, sans-serif"
+    heading: "'Montserrat', sans-serif",
+    body: "'Manrope', sans-serif"
   },
   contact: {
     defaultWhatsapp: '+229 66 52 50 70',

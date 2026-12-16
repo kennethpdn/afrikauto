@@ -1,6 +1,7 @@
 import React from 'react';
 import { Calendar, Settings, Fuel, MapPin, MessageCircle } from 'lucide-react';
 import { formatFCFA, getStatusBadgeStyle } from '../utils/format';
+import VehicleImage from './VehicleImage';
 
 export default function VehicleCard({ vehicle, onSelect, onWhatsApp }) {
   return (
@@ -9,10 +10,9 @@ export default function VehicleCard({ vehicle, onSelect, onWhatsApp }) {
       className="group bg-white border border-afrik-border rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:border-afrik-green/40 transition-all duration-300 flex flex-col cursor-pointer"
     >
       <div className="relative aspect-[16/10] bg-afrik-surface overflow-hidden">
-        <img
+        <VehicleImage
           src={vehicle.image}
           alt={vehicle.title}
-          loading="lazy"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
         <span
@@ -29,7 +29,7 @@ export default function VehicleCard({ vehicle, onSelect, onWhatsApp }) {
 
       <div className="p-5 flex-1 flex flex-col">
         <div className="flex items-start justify-between gap-2 mb-1">
-          <h3 className="font-heading text-lg font-bold text-afrik-black group-hover:text-afrik-green transition leading-snug">
+          <h3 className="font-display text-lg font-bold text-afrik-black group-hover:text-afrik-green transition leading-snug">
             {vehicle.title}
           </h3>
         </div>
@@ -56,7 +56,7 @@ export default function VehicleCard({ vehicle, onSelect, onWhatsApp }) {
         </div>
 
         <div className="mt-auto">
-          <div className="text-2xl font-extrabold text-afrik-black mb-4 tabular-nums">
+          <div className="font-display text-2xl font-extrabold text-afrik-black mb-4 tabular-nums">
             {formatFCFA(vehicle.price)}
           </div>
           <div className="grid grid-cols-2 gap-2.5">
