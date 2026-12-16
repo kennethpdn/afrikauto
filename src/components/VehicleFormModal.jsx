@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
 import { VEHICLE_STATUSES } from '../config/theme';
+import { sanitizeImageUrl } from '../utils/format';
 
 export default function VehicleFormModal({ initialData, onClose, onSave }) {
+  const [urlError, setUrlError] = useState('');
   const [form, setForm] = useState({
     title: initialData?.title || '',
     brand: initialData?.brand || 'Toyota',
@@ -25,8 +27,15 @@ export default function VehicleFormModal({ initialData, onClose, onSave }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const safeImage = sanitizeImageUrl(form.image);
+    if (!safeImage) {
+      setUrlError("L'URL de l'image doit commencer par https:// ou /.");
+      return;
+    }
+    setUrlError('');
     onSave({
       ...form,
+      image: safeImage,
       year: Number(form.year),
       price: Number(form.price),
       mileage: Number(form.mileage)
@@ -96,6 +105,8 @@ export default function VehicleFormModal({ initialData, onClose, onSave }) {
               <input
                 required
                 type="number"
+                min={100000}
+                max={500000000}
                 value={form.price}
                 onChange={(e) => setForm({ ...form, price: e.target.value })}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-afrik-surface border border-afrik-border text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-afrik-green"
@@ -107,6 +118,8 @@ export default function VehicleFormModal({ initialData, onClose, onSave }) {
               <input
                 required
                 type="number"
+                min={1990}
+                max={2030}
                 value={form.year}
                 onChange={(e) => setForm({ ...form, year: e.target.value })}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-afrik-surface border border-afrik-border text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-afrik-green"
@@ -120,6 +133,8 @@ export default function VehicleFormModal({ initialData, onClose, onSave }) {
               <input
                 required
                 type="number"
+                min={0}
+                max={1000000}
                 value={form.mileage}
                 onChange={(e) => setForm({ ...form, mileage: e.target.value })}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-afrik-surface border border-afrik-border text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-afrik-green"
@@ -190,14 +205,21 @@ export default function VehicleFormModal({ initialData, onClose, onSave }) {
 
             <div className="sm:col-span-2">
               <label className="block text-xs font-bold text-afrik-muted mb-1">
-                URL de l&apos;image
+                URL de l&apos;image (https://)
               </label>
               <input
                 required
+                type="url"
                 value={form.image}
-                onChange={(e) => setForm({ ...form, image: e.target.value })}
+                onChange={(e) => {
+                  setUrlError('');
+                  setForm({ ...form, image: e.target.value });
+                }}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-afrik-surface border border-afrik-border text-sm focus:outline-none focus:ring-2 focus:ring-afrik-green"
               />
+              {urlError && (
+                <p className="mt-1 text-xs font-semibold text-afrik-accent">{urlError}</p>
+              )}
             </div>
 
             <div className="sm:col-span-2">

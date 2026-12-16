@@ -33,3 +33,35 @@ export function buildWhatsAppUrl(phoneNumber, vehicle) {
   const message = `Bonjour AFRIK AUTO, je suis intéressé(e) par le véhicule : ${vehicle.title} (${vehicle.refCode}) affiché à ${formatFCFA(vehicle.price)}. Est-il toujours disponible ?`;
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
 }
+
+/**
+ * Vérifie et assainit une URL d'image : autorise uniquement HTTPS ou un chemin relatif sûr (/...).
+ */
+export function sanitizeImageUrl(rawUrl) {
+  if (typeof rawUrl !== 'string') return '';
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return '';
+
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+    return trimmed;
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:') {
+      return parsed.toString();
+    }
+  } catch {
+    return '';
+  }
+
+  return '';
+}
+
+/**
+ * Vérifie qu'un numéro WhatsApp contient entre 8 et 15 chiffres au format international.
+ */
+export function isValidWhatsAppPhone(phone) {
+  const digits = String(phone || '').replace(/[^0-9]/g, '');
+  return digits.length >= 8 && digits.length <= 15;
+}

@@ -1,16 +1,16 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { INITIAL_VEHICLES } from '../data/vehicles';
 import { THEME } from '../config/theme';
-import { buildWhatsAppUrl } from '../utils/format';
+import {
+  buildWhatsAppUrl,
+  sanitizeImageUrl,
+  isValidWhatsAppPhone
+} from '../utils/format';
 
 const STORAGE_KEYS = {
   vehicles: 'afrik_auto_vehicles_v1',
-  whatsapp: 'afrik_auto_whatsapp_v1',
-  adminSession: 'afrik_auto_admin_auth_v1'
+  whatsapp: 'afrik_auto_whatsapp_v1'
 };
-
-// Code PIN par défaut pour l'authentification simple (prêt à être remplacé par Supabase Auth)
-const DEFAULT_ADMIN_PIN = import.meta.env.VITE_ADMIN_PIN || 'AFRIK2026';
 
 const StoreContext = createContext(null);
 
@@ -32,15 +32,27 @@ export function StoreProvider({ children }) {
     }
   });
 
-  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(() => {
-    try {
-      return sessionStorage.getItem(STORAGE_KEYS.adminSession) === 'true';
-    } catch {
-      return false;
-    }
-  });
-
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
+  const [isAuthChecking, setIsAuthChecking] = useState(true);
   const [toast, setToast] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/admin/session', { credentials: 'include' })
+      .then((res) => (res.ok ? res.json() : { authenticated: false }))
+      .then((data) => {
+        if (active) setIsAdminAuthenticated(Boolean(data?.authenticated));
+      })
+      .catch(() => {
+        if (active) setIsAdminAuthenticated(false);
+      })
+      .finally(() => {
+        if (active) setIsAuthChecking(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -62,7 +74,11 @@ export function StoreProvider({ children }) {
 
   const saveWhatsappNumber = useCallback(
     (newNumber) => {
-      const trimmed = String(newNumber || '').trim() || THEME.contact.defaultWhatsapp;
+      const trimmed = String(newNumber || '').trim();
+      if (!isValidWhatsAppPhone(trimmed)) {
+        showToast('Numéro WhatsApp invalide (8 à 15 chiffres requis)');
+        return false;
+      }
       setWhatsappNumber(trimmed);
       try {
         localStorage.setItem(STORAGE_KEYS.whatsapp, trimmed);
@@ -70,29 +86,46 @@ export function StoreProvider({ children }) {
         // Ignore storage errors
       }
       showToast('Numéro WhatsApp sauvegardé');
+      return true;
     },
     [showToast]
   );
 
-  const loginAdmin = useCallback((pin) => {
-    if (pin.trim() === DEFAULT_ADMIN_PIN) {
-      setIsAdminAuthenticated(true);
-      try {
-        sessionStorage.setItem(STORAGE_KEYS.adminSession, 'true');
-      } catch {
-        // Ignore storage errors
+  const loginAdmin = useCallback(async (password) => {
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ password })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data?.authenticated) {
+        setIsAdminAuthenticated(true);
+        return { ok: true, error: '' };
       }
-      return true;
+      return {
+        ok: false,
+        error: data?.error || 'Authentification refusée.'
+      };
+    } catch {
+      return {
+        ok: false,
+        error: 'Service d’authentification indisponible.'
+      };
     }
-    return false;
   }, []);
 
-  const logoutAdmin = useCallback(() => {
-    setIsAdminAuthenticated(false);
+  const logoutAdmin = useCallback(async () => {
     try {
-      sessionStorage.removeItem(STORAGE_KEYS.adminSession);
+      await fetch('/api/admin/logout', {
+        method: 'POST',
+        credentials: 'include'
+      });
     } catch {
-      // Ignore storage errors
+      // Ignore network errors on logout
+    } finally {
+      setIsAdminAuthenticated(false);
     }
   }, []);
 
@@ -135,9 +168,16 @@ export function StoreProvider({ children }) {
 
   const saveVehicle = useCallback(
     (formData, editingVehicle) => {
+      const sanitizedPayload = {
+        ...formData,
+        image: sanitizeImageUrl(formData.image)
+      };
+
       if (editingVehicle) {
         setVehicles((prev) =>
-          prev.map((v) => (v.id === editingVehicle.id ? { ...v, ...formData } : v))
+          prev.map((v) =>
+            v.id === editingVehicle.id ? { ...v, ...sanitizedPayload } : v
+          )
         );
         showToast(`Véhicule ${editingVehicle.refCode} modifié avec succès`);
       } else {
@@ -149,7 +189,7 @@ export function StoreProvider({ children }) {
           }, prev.length);
           const nextNum = String(maxNum + 1).padStart(3, '0');
           const newVehicle = {
-            ...formData,
+            ...sanitizedPayload,
             id: String(Date.now()),
             refCode: `#CAR-${nextNum}`,
             whatsappClicks: 0
@@ -169,6 +209,7 @@ export function StoreProvider({ children }) {
         whatsappNumber,
         saveWhatsappNumber,
         isAdminAuthenticated,
+        isAuthChecking,
         loginAdmin,
         logoutAdmin,
         handleWhatsAppRedirect,

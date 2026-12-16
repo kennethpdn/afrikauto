@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Car } from 'lucide-react';
+import { sanitizeImageUrl } from '../utils/format';
 
 /**
  * Image véhicule avec fallback propre (placeholder gris épuré)
@@ -13,11 +14,12 @@ export default function VehicleImage({
   iconSize = 'w-10 h-10',
   compact = false
 }) {
-  const [hasError, setHasError] = useState(!src);
+  const safeSrc = sanitizeImageUrl(src);
+  const [hasError, setHasError] = useState(!safeSrc);
 
   useEffect(() => {
-    setHasError(!src);
-  }, [src]);
+    setHasError(!safeSrc);
+  }, [safeSrc]);
 
   if (hasError) {
     return (
@@ -38,7 +40,7 @@ export default function VehicleImage({
 
   return (
     <img
-      src={src}
+      src={safeSrc}
       alt={alt}
       loading={loading}
       onError={() => setHasError(true)}

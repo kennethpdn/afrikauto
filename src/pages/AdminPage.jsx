@@ -23,6 +23,7 @@ export default function AdminPage() {
     whatsappNumber,
     saveWhatsappNumber,
     isAdminAuthenticated,
+    isAuthChecking,
     loginAdmin,
     logoutAdmin,
     updateVehicleStatus,
@@ -30,8 +31,9 @@ export default function AdminPage() {
     saveVehicle
   } = useStore();
 
-  const [pinInput, setPinInput] = useState('');
+  const [passwordInput, setPasswordInput] = useState('');
   const [authError, setAuthError] = useState('');
+  const [isSubmittingAuth, setIsSubmittingAuth] = useState(false);
   const [phoneInput, setPhoneInput] = useState(whatsappNumber);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingVehicle, setEditingVehicle] = useState(null);
@@ -44,16 +46,28 @@ export default function AdminPage() {
     return { total, available, sold, totalClicks };
   }, [vehicles]);
 
-  const handleAuthSubmit = (e) => {
+  const handleAuthSubmit = async (e) => {
     e.preventDefault();
-    const ok = loginAdmin(pinInput);
-    if (!ok) {
-      setAuthError('Code d’accès incorrect. Réessayez.');
+    setAuthError('');
+    setIsSubmittingAuth(true);
+    const result = await loginAdmin(passwordInput);
+    setIsSubmittingAuth(false);
+    if (!result.ok) {
+      setAuthError(result.error);
     } else {
-      setAuthError('');
-      setPinInput('');
+      setPasswordInput('');
     }
   };
+
+  if (isAuthChecking) {
+    return (
+      <main className="flex-1 bg-afrik-surface flex items-center justify-center px-4 py-16">
+        <div className="text-sm font-semibold text-afrik-muted">
+          Vérification de la session...
+        </div>
+      </main>
+    );
+  }
 
   if (!isAdminAuthenticated) {
     return (
@@ -66,22 +80,22 @@ export default function AdminPage() {
             Accès Administration
           </h1>
           <p className="text-sm text-afrik-muted text-center mt-2 mb-6">
-            Entrez le code d&apos;accès pour gérer le catalogue AFRIK AUTO et les paramètres
-            WhatsApp.
+            Connectez-vous pour gérer le catalogue AFRIK AUTO et les paramètres WhatsApp.
           </p>
 
           <form onSubmit={handleAuthSubmit} className="space-y-4">
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-afrik-muted mb-1.5">
-                Code PIN administrateur
+                Mot de passe administrateur
               </label>
               <input
                 type="password"
                 required
                 autoFocus
-                value={pinInput}
-                onChange={(e) => setPinInput(e.target.value)}
-                placeholder="Code par défaut : AFRIK2026"
+                autoComplete="current-password"
+                value={passwordInput}
+                onChange={(e) => setPasswordInput(e.target.value)}
+                placeholder="Entrez votre mot de passe"
                 className="w-full px-4 py-3 rounded-xl bg-afrik-surface border border-afrik-border text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-afrik-green"
               />
             </div>
@@ -92,9 +106,10 @@ export default function AdminPage() {
 
             <button
               type="submit"
-              className="w-full py-3 rounded-xl bg-afrik-green hover:bg-afrik-green-hover text-white font-bold text-sm transition shadow-md"
+              disabled={isSubmittingAuth}
+              className="w-full py-3 rounded-xl bg-afrik-green hover:bg-afrik-green-hover disabled:opacity-60 text-white font-bold text-sm transition shadow-md"
             >
-              Se connecter
+              {isSubmittingAuth ? 'Connexion...' : 'Se connecter'}
             </button>
           </form>
         </div>
