@@ -1,0 +1,27 @@
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { StoreProvider } from './context/StoreContext';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import Toast from './components/Toast';
+import HomePage from './pages/HomePage';
+import AdminPage from './pages/AdminPage';
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <StoreProvider>
+        <div className="min-h-screen bg-white text-afrik-black flex flex-col font-sans">
+          <Toast />
+          <Header />
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/admin" element={<AdminPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+          <Footer />
+        </div>
+      </StoreProvider>
+    </BrowserRouter>
+  );
+}
