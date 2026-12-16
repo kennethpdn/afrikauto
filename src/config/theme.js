@@ -23,7 +23,24 @@ export const THEME = {
     defaultWhatsappRaw: '22966525070',
     secondaryPhone: '+229 96 40 61 71',
     location: 'Cotonou & Abomey-Calavi, Bénin'
-  }
+  },
+  socials: [
+    {
+      id: 'tiktok',
+      name: 'TikTok',
+      url: 'https://www.tiktok.com/@afrikauto01'
+    },
+    {
+      id: 'instagram',
+      name: 'Instagram',
+      url: 'https://www.instagram.com/afrik.auto/'
+    },
+    {
+      id: 'facebook',
+      name: 'Facebook',
+      url: 'https://www.facebook.com/AfrikAuto1/?locale=fr_FR'
+    }
+  ]
 };
 
 export const VEHICLE_STATUSES = ['Disponible', 'Réservé', 'En transit', 'Vendu'];
