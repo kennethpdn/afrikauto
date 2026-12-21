@@ -5,7 +5,8 @@ function devAdminApiPlugin() {
   return {
     name: 'afrik-auto-dev-admin-api',
     configureServer(server) {
-      const env = loadEnv('development', process.cwd(), '');
+      const envDir = server.config.envDir || server.config.root || process.cwd();
+      const env = loadEnv('development', envDir, '');
       if (env.ADMIN_PASSWORD && !process.env.ADMIN_PASSWORD) {
         process.env.ADMIN_PASSWORD = env.ADMIN_PASSWORD;
       }
