@@ -134,5 +134,93 @@ export const INITIAL_VEHICLES = [
       'https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1000&q=80',
     description:
       'Superbe Kia Sportage finition GT-Line, économie de carburant remarquable grâce à sa motorisation hybride. Véhicule livré à un client satisfait à Cotonou.'
+  },
+  {
+    id: '7',
+    refCode: '#CAR-007',
+    title: 'Toyota Land Cruiser Prado TXL 2022',
+    brand: 'Toyota',
+    model: 'Prado',
+    year: 2022,
+    price: 34500000,
+    mileage: 19000,
+    transmission: 'Automatique',
+    fuel: 'Diesel',
+    customsStatus: 'Importation directe',
+    status: 'Sur commande',
+    location: 'Sur commande – Livraison Cotonou (21 jours)',
+    color: 'Noir Métallisé',
+    power: '15 CV',
+    whatsappClicks: 19,
+    image:
+      'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1000&q=80',
+    description:
+      'Disponible sur commande avec inspection complète avant embarquement, suivi maritime en temps réel et dédouanement pris en charge jusqu’à Cotonou.'
+  },
+  {
+    id: '8',
+    refCode: '#CAR-008',
+    title: 'Honda CR-V Touring 2019',
+    brand: 'Honda',
+    model: 'CR-V',
+    year: 2019,
+    price: 13800000,
+    mileage: 44000,
+    transmission: 'Automatique',
+    fuel: 'Essence',
+    customsStatus: 'Dédouané Bénin',
+    status: 'Vendu',
+    location: 'Cotonou – Bonapriso / Cadjèhoun',
+    color: 'Bleu Nuit',
+    power: '10 CV',
+    whatsappClicks: 37,
+    image:
+      'https://images.unsplash.com/photo-1568844293986-8d0400bd4745?auto=format&fit=crop&w=1000&q=80',
+    description:
+      'SUV familial confortable et spacieux, livré clés en main avec carte grise béninoise à Abomey-Calavi.'
+  },
+  {
+    id: '9',
+    refCode: '#CAR-009',
+    title: 'Toyota Camry XSE 2020',
+    brand: 'Toyota',
+    model: 'Camry',
+    year: 2020,
+    price: 15200000,
+    mileage: 39000,
+    transmission: 'Automatique',
+    fuel: 'Essence',
+    customsStatus: 'Dédouané Bénin',
+    status: 'Vendu',
+    location: 'Cotonou – Ganhi',
+    color: 'Blanc Nacré',
+    power: '11 CV',
+    whatsappClicks: 29,
+    image:
+      'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1000&q=80',
+    description:
+      'Berline sportive très recherchée, livrée récemment à Cotonou après contrôle mécanique et essai routier.'
+  },
+  {
+    id: '10',
+    refCode: '#CAR-010',
+    title: 'Nissan Rogue SL 2018',
+    brand: 'Nissan',
+    model: 'Rogue',
+    year: 2018,
+    price: 9900000,
+    mileage: 53000,
+    transmission: 'Automatique',
+    fuel: 'Essence',
+    customsStatus: 'Dédouané Bénin',
+    status: 'Vendu',
+    location: 'Porto-Novo',
+    color: 'Gris Anthracite',
+    power: '10 CV',
+    whatsappClicks: 33,
+    image:
+      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1000&q=80',
+    description:
+      'Crossover fiable avec caméra 360°, livré à Porto-Novo avec dossier douanier complet.'
   }
 ];

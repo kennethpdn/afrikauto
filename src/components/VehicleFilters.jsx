@@ -77,6 +77,7 @@ export default function VehicleFilters({
           <option value="Dédouané">Dédouané</option>
           <option value="Disponible">Disponible</option>
           <option value="En transit">En transit</option>
+          <option value="Sur commande">Sur commande</option>
           <option value="Réservé">Réservé</option>
           <option value="Vendu">Vendu</option>
         </select>

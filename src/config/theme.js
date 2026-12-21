@@ -43,7 +43,13 @@ export const THEME = {
   ]
 };
 
-export const VEHICLE_STATUSES = ['Disponible', 'Réservé', 'En transit', 'Vendu'];
+export const VEHICLE_STATUSES = [
+  'Disponible',
+  'Réservé',
+  'En transit',
+  'Sur commande',
+  'Vendu'
+];
 
 export const BUDGET_OPTIONS = [
   { label: 'Budget max (FCFA)', value: '' },

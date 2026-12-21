@@ -11,6 +11,11 @@ import { BUDGET_OPTIONS } from '../config/theme';
 import VehicleFilters from '../components/VehicleFilters';
 import VehicleCard from '../components/VehicleCard';
 import VehicleModal from '../components/VehicleModal';
+import StatusCards from '../components/StatusCards';
+import DeliveredSection from '../components/DeliveredSection';
+import ProcessSteps from '../components/ProcessSteps';
+import FaqSection from '../components/FaqSection';
+import FinalCtaBanner from '../components/FinalCtaBanner';
 
 export default function HomePage() {
   const { vehicles, handleWhatsAppRedirect } = useStore();
@@ -88,6 +93,11 @@ export default function HomePage() {
     setSelectedStatus('Tous');
   };
 
+  const handleStatusCardSelect = (status) => {
+    setSelectedStatus((prev) => (prev === status ? 'Tous' : status));
+    document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <main className="flex-1">
       {/* HERO SECTION */}
@@ -163,6 +173,13 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 3 CARTES DE STATUT (FILTRE EN 1 CLIC) */}
+      <StatusCards
+        vehicles={vehicles}
+        activeStatus={selectedStatus}
+        onSelectStatus={handleStatusCardSelect}
+      />
+
       {/* CATALOGUE & FILTRES */}
       <section id="catalogue" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
@@ -223,6 +240,15 @@ export default function HomePage() {
         )}
       </section>
 
+      {/* SECTION DÉJÀ LIVRÉES CES DERNIÈRES SEMAINES */}
+      <DeliveredSection
+        vehicles={vehicles}
+        onSelectVehicle={(v) => setSelectedVehicleId(v.id)}
+      />
+
+      {/* SECTION COMMENT ÇA SE PASSE ? */}
+      <ProcessSteps />
+
       {/* SECTION À PROPOS / RÉASSURANCE */}
       <section id="apropos" className="bg-afrik-surface border-y border-afrik-border py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -266,6 +292,12 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* FAQ EN ACCORDÉON */}
+      <FaqSection />
+
+      {/* BANDEAU SOMBRE FINAL */}
+      <FinalCtaBanner />
 
       <VehicleModal
         vehicle={selectedVehicle}

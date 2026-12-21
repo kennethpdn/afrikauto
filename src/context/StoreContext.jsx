@@ -8,7 +8,7 @@ import {
 } from '../utils/format';
 
 const STORAGE_KEYS = {
-  vehicles: 'afrik_auto_vehicles_v1',
+  vehicles: 'afrik_auto_vehicles_v2',
   whatsapp: 'afrik_auto_whatsapp_v1'
 };
 

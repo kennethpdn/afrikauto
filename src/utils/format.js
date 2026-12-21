@@ -18,6 +18,8 @@ export function getStatusBadgeStyle(status) {
       return 'bg-amber-500 text-white';
     case 'En transit':
       return 'bg-afrik-black text-white';
+    case 'Sur commande':
+      return 'bg-neutral-800 text-white';
     case 'Vendu':
       return 'bg-afrik-accent text-white';
     default:
@@ -31,6 +33,19 @@ export function getStatusBadgeStyle(status) {
 export function buildWhatsAppUrl(phoneNumber, vehicle) {
   const cleanPhone = String(phoneNumber || '').replace(/[^0-9]/g, '');
   const message = `Bonjour AFRIK AUTO, je suis intéressé(e) par le véhicule : ${vehicle.title} (${vehicle.refCode}) affiché à ${formatFCFA(vehicle.price)}. Est-il toujours disponible ?`;
+  return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+}
+
+/**
+ * Génère l'URL WhatsApp pré-remplie pour une demande personnalisée (modèle + budget).
+ */
+export function buildCustomInquiryWhatsAppUrl(phoneNumber, modelQuery, maxBudget) {
+  const cleanPhone = String(phoneNumber || '').replace(/[^0-9]/g, '');
+  const modelText = String(modelQuery || '').trim() || 'un véhicule';
+  const budgetText = maxBudget
+    ? ` avec un budget max de ${formatFCFA(maxBudget)}`
+    : '';
+  const message = `Bonjour AFRIK AUTO, je recherche ${modelText}${budgetText}. Pouvez-vous m'accompagner ?`;
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
 }
 

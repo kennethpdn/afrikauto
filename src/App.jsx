@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { StoreProvider } from './context/StoreContext';
+import TopTicker from './components/TopTicker';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Toast from './components/Toast';
@@ -13,6 +14,7 @@ export default function App() {
       <StoreProvider>
         <div className="min-h-screen bg-white text-afrik-black flex flex-col font-sans">
           <Toast />
+          <TopTicker />
           <Header />
           <Routes>
             <Route path="/" element={<HomePage />} />
