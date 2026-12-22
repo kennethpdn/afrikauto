@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   MessageCircle,
   X,
@@ -36,6 +37,7 @@ const INITIAL_MESSAGE = {
 
 export default function ChatAssistant() {
   const { vehicles, whatsappNumber, showToast } = useStore();
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [isThinking, setIsThinking] = useState(false);
@@ -185,7 +187,14 @@ export default function ChatAssistant() {
                         key={v.id}
                         className="bg-white border border-afrik-border rounded-xl p-2.5 shadow-sm hover:border-afrik-green/50 transition"
                       >
-                        <div className="flex items-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsOpen(false);
+                            navigate(`/?car=${encodeURIComponent(v.id)}`);
+                          }}
+                          className="w-full text-left flex items-center gap-2.5 group"
+                        >
                           <div className="w-16 h-12 rounded-lg overflow-hidden bg-afrik-surface shrink-0">
                             <VehicleImage
                               src={v.image}
@@ -196,7 +205,7 @@ export default function ChatAssistant() {
                             />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="font-display font-bold text-xs text-afrik-black truncate">
+                            <div className="font-display font-bold text-xs text-afrik-black group-hover:text-afrik-green transition truncate">
                               {v.title}
                             </div>
                             <div className="text-[11px] text-afrik-muted">
@@ -206,7 +215,7 @@ export default function ChatAssistant() {
                               {formatFCFA(v.price)}
                             </div>
                           </div>
-                        </div>
+                        </button>
 
                         <button
                           type="button"

@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Search,
   ShieldCheck,
@@ -20,6 +21,7 @@ import FinalCtaBanner from '../components/FinalCtaBanner';
 
 export default function HomePage() {
   const { vehicles, handleWhatsAppRedirect } = useStore();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [maxBudget, setMaxBudget] = useState('');
@@ -29,6 +31,14 @@ export default function HomePage() {
   const [selectedStatus, setSelectedStatus] = useState('Tous');
   const [selectedVehicleId, setSelectedVehicleId] = useState(null);
   const [selectedRentVehicle, setSelectedRentVehicle] = useState(null);
+
+  useEffect(() => {
+    const carId = searchParams.get('car');
+    if (carId && vehicles.some((v) => v.id === carId)) {
+      setSelectedVehicleId(carId);
+      setSearchParams({}, { replace: true });
+    }
+  }, [searchParams, vehicles, setSearchParams]);
 
   const brands = useMemo(() => {
     const unique = Array.from(new Set(vehicles.map((v) => v.brand)));
