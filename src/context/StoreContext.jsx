@@ -8,7 +8,7 @@ import {
 } from '../utils/format';
 
 const STORAGE_KEYS = {
-  vehicles: 'afrik_auto_vehicles_v2',
+  vehicles: 'afrik_auto_vehicles_v3',
   whatsapp: 'afrik_auto_whatsapp_v1'
 };
 
@@ -158,6 +158,24 @@ export function StoreProvider({ children }) {
     [showToast]
   );
 
+  const toggleVehicleForRent = useCallback(
+    (id) => {
+      setVehicles((prev) =>
+        prev.map((v) => {
+          if (v.id !== id) return v;
+          const next = !Boolean(v.is_for_rent);
+          showToast(
+            next
+              ? `${v.refCode} activé pour la location`
+              : `${v.refCode} retiré de la location`
+          );
+          return { ...v, is_for_rent: next };
+        })
+      );
+    },
+    [showToast]
+  );
+
   const deleteVehicle = useCallback(
     (id, refCode) => {
       setVehicles((prev) => prev.filter((v) => v.id !== id));
@@ -214,6 +232,7 @@ export function StoreProvider({ children }) {
         logoutAdmin,
         handleWhatsAppRedirect,
         updateVehicleStatus,
+        toggleVehicleForRent,
         deleteVehicle,
         saveVehicle,
         toast,

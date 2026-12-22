@@ -50,6 +50,32 @@ export function buildCustomInquiryWhatsAppUrl(phoneNumber, modelQuery, maxBudget
 }
 
 /**
+ * Génère l'URL WhatsApp pré-remplie pour une demande de devis de location journalière.
+ */
+export function buildRentalWhatsAppUrl(phoneNumber, rental) {
+  const cleanPhone = String(phoneNumber || '').replace(/[^0-9]/g, '');
+  const extraParts = [];
+  if (rental.clientName?.trim()) extraParts.push(`Client : ${rental.clientName.trim()}`);
+  if (rental.notes?.trim()) extraParts.push(rental.notes.trim());
+  const extraInfo = extraParts.length > 0 ? extraParts.join(' — ') : 'Aucune';
+
+  const message = [
+    'Bonjour AFRIK AUTO, je souhaite un devis pour une location journalière :',
+    `• Véhicule : ${rental.vehicleOrCategory}`,
+    `• Départ : ${rental.departure}`,
+    `• Trajet / Destination : ${rental.destination}`,
+    `• Date de début : ${rental.startDate}`,
+    `• Durée : ${rental.days} jour(s)`,
+    `• Option : ${rental.driverOption}`,
+    `• Infos complémentaires : ${extraInfo}`,
+    '',
+    "Pouvez-vous m'indiquer le montant total ? Merci."
+  ].join('\n');
+
+  return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+}
+
+/**
  * Vérifie et assainit une URL d'image : autorise uniquement HTTPS ou un chemin relatif sûr (/...).
  */
 export function sanitizeImageUrl(rawUrl) {

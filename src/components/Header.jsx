@@ -43,6 +43,16 @@ export default function Header() {
           </button>
           <button
             type="button"
+            onClick={() => scrollToSection('location')}
+            className="hover:text-afrik-green transition flex items-center gap-1.5"
+          >
+            <span>Location</span>
+            <span className="px-1.5 py-0.5 rounded bg-afrik-green/15 text-afrik-green text-[10px] font-bold uppercase">
+              Jour
+            </span>
+          </button>
+          <button
+            type="button"
             onClick={() => scrollToSection('apropos')}
             className="hover:text-afrik-black transition"
           >
@@ -51,6 +61,15 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
+          {!isAdmin && (
+            <button
+              type="button"
+              onClick={() => scrollToSection('location')}
+              className="md:hidden inline-flex items-center px-3 py-2 rounded-xl border border-afrik-border text-afrik-black text-xs font-bold hover:border-afrik-green transition"
+            >
+              Location
+            </button>
+          )}
           {!isAdmin ? (
             <Link
               to="/admin"

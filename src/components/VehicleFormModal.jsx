@@ -16,6 +16,7 @@ export default function VehicleFormModal({ initialData, onClose, onSave }) {
     fuel: initialData?.fuel || 'Essence',
     customsStatus: initialData?.customsStatus || 'Dédouané Bénin',
     status: initialData?.status || 'Disponible',
+    is_for_rent: Boolean(initialData?.is_for_rent),
     location: initialData?.location || 'Cotonou – Akpakpa',
     color: initialData?.color || 'Gris',
     power: initialData?.power || '10 CV',
@@ -220,6 +221,26 @@ export default function VehicleFormModal({ initialData, onClose, onSave }) {
               {urlError && (
                 <p className="mt-1 text-xs font-semibold text-afrik-accent">{urlError}</p>
               )}
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="flex items-center gap-3 px-4 py-3 rounded-xl bg-afrik-surface border border-afrik-border cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={Boolean(form.is_for_rent)}
+                  onChange={(e) => setForm({ ...form, is_for_rent: e.target.checked })}
+                  className="w-4 h-4 accent-[#1FB914] rounded cursor-pointer"
+                />
+                <div>
+                  <span className="text-sm font-bold text-afrik-black block">
+                    Disponible en location
+                  </span>
+                  <span className="text-xs text-afrik-muted">
+                    Affiche le bouton « Louer ce véhicule » sur la fiche et dans le sélecteur de
+                    location journalière.
+                  </span>
+                </div>
+              </label>
             </div>
 
             <div className="sm:col-span-2">

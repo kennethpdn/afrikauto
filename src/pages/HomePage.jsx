@@ -14,6 +14,7 @@ import VehicleModal from '../components/VehicleModal';
 import StatusCards from '../components/StatusCards';
 import DeliveredSection from '../components/DeliveredSection';
 import ProcessSteps from '../components/ProcessSteps';
+import RentalSection from '../components/RentalSection';
 import FaqSection from '../components/FaqSection';
 import FinalCtaBanner from '../components/FinalCtaBanner';
 
@@ -27,6 +28,7 @@ export default function HomePage() {
   const [selectedFuel, setSelectedFuel] = useState('Tous');
   const [selectedStatus, setSelectedStatus] = useState('Tous');
   const [selectedVehicleId, setSelectedVehicleId] = useState(null);
+  const [selectedRentVehicle, setSelectedRentVehicle] = useState(null);
 
   const brands = useMemo(() => {
     const unique = Array.from(new Set(vehicles.map((v) => v.brand)));
@@ -96,6 +98,11 @@ export default function HomePage() {
   const handleStatusCardSelect = (status) => {
     setSelectedStatus((prev) => (prev === status ? 'Tous' : status));
     document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleRentVehicle = (vehicle) => {
+    setSelectedRentVehicle(vehicle);
+    document.getElementById('location')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -234,6 +241,7 @@ export default function HomePage() {
                 vehicle={vehicle}
                 onSelect={(v) => setSelectedVehicleId(v.id)}
                 onWhatsApp={handleWhatsAppRedirect}
+                onRent={handleRentVehicle}
               />
             ))}
           </div>
@@ -248,6 +256,9 @@ export default function HomePage() {
 
       {/* SECTION COMMENT ÇA SE PASSE ? */}
       <ProcessSteps />
+
+      {/* SECTION LOCATION JOURNALIÈRE */}
+      <RentalSection selectedRentVehicle={selectedRentVehicle} />
 
       {/* SECTION À PROPOS / RÉASSURANCE */}
       <section id="apropos" className="bg-afrik-surface border-y border-afrik-border py-14">
@@ -303,6 +314,7 @@ export default function HomePage() {
         vehicle={selectedVehicle}
         onClose={() => setSelectedVehicleId(null)}
         onWhatsApp={handleWhatsAppRedirect}
+        onRent={handleRentVehicle}
       />
     </main>
   );

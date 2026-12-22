@@ -27,6 +27,7 @@ export default function AdminPage() {
     loginAdmin,
     logoutAdmin,
     updateVehicleStatus,
+    toggleVehicleForRent,
     deleteVehicle,
     saveVehicle
   } = useStore();
@@ -231,6 +232,7 @@ export default function AdminPage() {
                   <th className="py-3.5 px-4">Véhicule</th>
                   <th className="py-3.5 px-4">Prix (FCFA)</th>
                   <th className="py-3.5 px-4">Statut (1 clic)</th>
+                  <th className="py-3.5 px-4 text-center">Location (1 clic)</th>
                   <th className="py-3.5 px-4 text-center">Clics WA</th>
                   <th className="py-3.5 px-4 text-right">Actions</th>
                 </tr>
@@ -274,6 +276,19 @@ export default function AdminPage() {
                           </option>
                         ))}
                       </select>
+                    </td>
+                    <td className="py-3.5 px-4 text-center">
+                      <button
+                        type="button"
+                        onClick={() => toggleVehicleForRent(v.id)}
+                        className={`text-xs font-bold px-3 py-1.5 rounded-full transition ${
+                          v.is_for_rent
+                            ? 'bg-afrik-green/15 text-afrik-green-hover border border-afrik-green/30'
+                            : 'bg-afrik-surface text-afrik-muted border border-afrik-border'
+                        }`}
+                      >
+                        {v.is_for_rent ? 'Oui' : 'Non'}
+                      </button>
                     </td>
                     <td className="py-3.5 px-4 text-center">
                       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-afrik-green/15 text-afrik-green-hover font-bold text-xs tabular-nums">

@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
-import { X, MapPin, MessageCircle, ExternalLink } from 'lucide-react';
+import { X, MapPin, MessageCircle, ExternalLink, KeyRound } from 'lucide-react';
 import { formatFCFA, getStatusBadgeStyle } from '../utils/format';
 import VehicleImage from './VehicleImage';
 
-export default function VehicleModal({ vehicle, onClose, onWhatsApp }) {
+export default function VehicleModal({ vehicle, onClose, onWhatsApp, onRent }) {
   useEffect(() => {
     if (!vehicle) return undefined;
     const handleKeyDown = (e) => {
@@ -120,11 +120,24 @@ export default function VehicleModal({ vehicle, onClose, onWhatsApp }) {
           </div>
 
           {/* Bouton CTA sticky bas (particulièrement visible en mobile) */}
-          <div className="fixed sm:sticky bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t sm:border-t-0 border-afrik-border p-4 sm:p-0 sm:pt-3 sm:pb-1">
+          <div className="fixed sm:sticky bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t sm:border-t-0 border-afrik-border p-4 sm:p-0 sm:pt-3 sm:pb-1 flex flex-col sm:flex-row gap-2.5">
+            {vehicle.is_for_rent && onRent && (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onRent(vehicle);
+                }}
+                className="sm:w-auto px-5 py-3.5 sm:py-4 rounded-2xl border-2 border-afrik-black text-afrik-black hover:bg-afrik-black hover:text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition shrink-0"
+              >
+                <KeyRound className="w-5 h-5 text-afrik-green" />
+                <span>Louer ce véhicule</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={(e) => onWhatsApp(vehicle, e)}
-              className="w-full py-3.5 sm:py-4 rounded-2xl bg-afrik-green hover:bg-afrik-green-hover text-white font-extrabold text-base flex items-center justify-center gap-2.5 shadow-xl shadow-afrik-green/25 transition"
+              className="flex-1 py-3.5 sm:py-4 rounded-2xl bg-afrik-green hover:bg-afrik-green-hover text-white font-extrabold text-base flex items-center justify-center gap-2.5 shadow-xl shadow-afrik-green/25 transition"
             >
               <MessageCircle className="w-6 h-6" />
               <span>Discuter sur WhatsApp</span>
