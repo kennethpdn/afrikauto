@@ -76,6 +76,32 @@ export function buildRentalWhatsAppUrl(phoneNumber, rental) {
 }
 
 /**
+ * Génère l'URL WhatsApp pré-remplie résumant le besoin client et les modèles proposés par l'assistant IA.
+ */
+export function buildAssistantWhatsAppUrl(phoneNumber, summary, proposedVehicles = []) {
+  const cleanPhone = String(phoneNumber || '').replace(/[^0-9]/g, '');
+  const modelsText =
+    proposedVehicles.length > 0
+      ? proposedVehicles
+          .map((v) => `• ${v.title} (${v.refCode}) — ${formatFCFA(v.price)}`)
+          .join('\n')
+      : '• Recherche personnalisée selon mes critères';
+
+  const message = [
+    'Bonjour AFRIK AUTO, je valide ma sélection avec le Conseiller IA :',
+    summary ? `Besoin : ${summary}` : null,
+    'Modèle(s) retenu(s) :',
+    modelsText,
+    '',
+    'Pouvez-vous me confirmer la disponibilité et les prochaines étapes ?'
+  ]
+    .filter((line) => line !== null)
+    .join('\n');
+
+  return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+}
+
+/**
  * Vérifie et assainit une URL d'image : autorise uniquement HTTPS ou un chemin relatif sûr (/...).
  */
 export function sanitizeImageUrl(rawUrl) {

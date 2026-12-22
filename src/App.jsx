@@ -5,6 +5,7 @@ import TopTicker from './components/TopTicker';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Toast from './components/Toast';
+import ChatAssistant from './components/ChatAssistant';
 import HomePage from './pages/HomePage';
 import AdminPage from './pages/AdminPage';
 
@@ -22,6 +23,7 @@ export default function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
           <Footer />
+          <ChatAssistant />
         </div>
       </StoreProvider>
     </BrowserRouter>
